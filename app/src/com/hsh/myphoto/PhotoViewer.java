@@ -619,7 +619,7 @@ class PhotoViewer extends View {
 
     @Override
     protected void onDraw(Canvas c) {
-        c.drawColor(chrome ? 0xFF000000 : 0xFF000000);
+        c.drawColor(0xFF000000);
         layoutBox();
         ensureFit();
 

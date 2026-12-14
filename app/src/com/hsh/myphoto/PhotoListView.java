@@ -212,11 +212,7 @@ final class PhotoListView extends View {
                 c.drawBitmap(bmp, src, thumb, null);
             }
         } else {
-            pText.setTextAlign(Paint.Align.CENTER);
-            pText.setTextSize(Dos.sp(getContext(), 16f));
-            pText.setColor(Dos.CYAN);
-            c.drawText("▣", thumb.centerX(), thumb.centerY() + pText.getTextSize() * 0.35f, pText);
-            pText.setTextAlign(Paint.Align.LEFT);
+            drawPhotoIcon(c, d);
         }
         pLine.setColor(on ? Dos.YELLOW : Dos.DIM);
         c.drawRect(thumb, pLine);
@@ -245,6 +241,23 @@ final class PhotoListView extends View {
         pText.setColor(on ? 0xCC000000 : Dos.PALE);
         String meta = PhotoList.metaOf(photo);
         c.drawText(fit(meta, room, 10.5f), tx, top + 38f * d, pText);
+    }
+
+    /** 그림을 아직 못 읽었을 때의 도스식 사진 아이콘 — 액자·해·산을 선으로 그린다(글꼴에 기대지 않는다). */
+    private void drawPhotoIcon(Canvas c, float d) {
+        pLine.setColor(Dos.CYAN);
+        float in = 9f * d;
+        rect.set(thumb.left + in, thumb.top + in, thumb.right - in, thumb.bottom - in);
+        c.drawRect(rect, pLine);
+        pFill.setColor(Dos.CYAN);
+        c.drawCircle(rect.left + rect.width() * 0.28f, rect.top + rect.height() * 0.3f,
+                Math.max(1.5f, 2.5f * d), pFill);
+        android.graphics.Path p = new android.graphics.Path();
+        p.moveTo(rect.left + rect.width() * 0.10f, rect.bottom - rect.height() * 0.10f);
+        p.lineTo(rect.left + rect.width() * 0.45f, rect.top + rect.height() * 0.50f);
+        p.lineTo(rect.right - rect.width() * 0.10f, rect.bottom - rect.height() * 0.10f);
+        p.close();
+        c.drawPath(p, pFill);
     }
 
     private void placeThumb(float d, float top) {

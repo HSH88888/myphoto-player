@@ -40,7 +40,7 @@ import java.util.ArrayList;
  *
  * ```
  *  ┌────────────────────────────────────────────┐
- *  │ ▣ MyPhoto v1.0.0                 [업데이트]  │  ← 제목줄 (버전 표시)
+ *  │ ▶ MyPhoto v1.0.0                 [업데이트]  │  ← 제목줄 (버전 표시)
  *  ├────────────────────────────────────────────┤
  *  │ [최근 사진] [폴더별] [찾기]         1,284장  │
  *  ├────────────────────────────────────────────┤
@@ -133,7 +133,7 @@ public class MainActivity extends Activity {
         @Override
         public void onPage(int index, Photo photo) {
             if (photo != null) {
-                setMsg("▣ " + photo.name + "  —  " + MyPhotoCore.count(index, shownSize())
+                setMsg("▶ " + photo.name + "  —  " + MyPhotoCore.count(index, shownSize())
                         + (external ? "  ·  [종료] 를 누르면 앱이 닫힙니다" : ""));
             }
             if (list != null) list.invalidate();
@@ -219,7 +219,7 @@ public class MainActivity extends Activity {
         row.setBackground(Dos.box(this, Dos.CYAN, Dos.BG, 1f));
         row.setPadding(Dos.dp(this, 5), 0, Dos.dp(this, 3), 0);
 
-        titleLabel = Dos.label(this, "▣ MyPhoto v" + VERSION_NAME, Dos.YELLOW, 12.5f);
+        titleLabel = Dos.label(this, "▶ MyPhoto v" + VERSION_NAME, Dos.YELLOW, 12.5f);
         titleLabel.setGravity(Gravity.CENTER_VERTICAL);
         titleLabel.setSingleLine(true);
         titleLabel.setEllipsize(TextUtils.TruncateAt.END);
