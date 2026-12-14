@@ -1,0 +1,12 @@
+[package]
+name = "myphoto-core"
+version = "1.0.0"
+edition = "2021"
+description = "MyPhoto Player 의 순수 Rust 두뇌 — 크기·순번 글자, 최신순 정렬, 이름 찾기, 목록 이동, [자동맞춤] 각도 (외부 crate 없음)"
+license = "MIT"
+
+[lib]
+name = "myphoto_core"
+path = "src/lib.rs"
+
+[dependencies]

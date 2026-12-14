@@ -1,0 +1,14 @@
+[package]
+name = "myphoto-jni"
+version = "1.0.0"
+edition = "2021"
+description = "MyPhoto Player 안드로이드 JNI 다리 — myphoto-core 를 Java 에서 부른다"
+
+[lib]
+name = "myphoto"
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+myphoto-core = { path = "../myphoto-core" }
+jni = "0.21"
